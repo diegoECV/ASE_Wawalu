@@ -1,0 +1,96 @@
+<div class="settings-layout">
+  <!-- Sidebar de Catálogos -->
+  <aside class="settings-sidebar">
+    <h2 class="sidebar-title">Tablas Maestras</h2>
+    <ul class="catalog-list">
+      <li *ngFor="let catalog of catalogs">
+        <button 
+          class="catalog-item" 
+          [class.active]="selectedCatalog.id === catalog.id"
+          (click)="selectCatalog(catalog)">
+          {{ catalog.name }}
+        </button>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Contenido Principal -->
+  <main class="settings-content">
+    <div class="content-header">
+      <h1 class="page-title">Configurar: {{ selectedCatalog.name }}</h1>
+      <p class="subtitle">Agrega o edita las opciones disponibles en el sistema.</p>
+    </div>
+
+    <!-- Agregar Nuevo -->
+    <div class="add-section">
+      <input 
+        type="text" 
+        class="form-control" 
+        [(ngModel)]="newEntityName" 
+        placeholder="Escriba un nuevo valor..."
+        (keyup.enter)="addEntity()">
+      <button class="btn-primary" (click)="addEntity()" [disabled]="!newEntityName.trim()">
+        + Agregar
+      </button>
+    </div>
+
+    <!-- Lista -->
+    <div *ngIf="isLoading" class="loading-state">
+      <div class="spinner"></div>
+      <p>Cargando datos...</p>
+    </div>
+
+    <div class="table-container" *ngIf="!isLoading">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 80px;">ID</th>
+            <th>Nombre / Valor</th>
+            <th class="actions-col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="entities.length === 0">
+            <td colspan="3" class="empty-state">No hay registros en este catálogo.</td>
+          </tr>
+          <tr *ngFor="let entity of entities">
+            <td>{{ entity.id }}</td>
+            <td>
+              <!-- Modo Lectura -->
+              <span *ngIf="editingEntityId !== entity.id">{{ entity.name }}</span>
+              <!-- Modo Edición -->
+              <div *ngIf="editingEntityId === entity.id" class="edit-mode">
+                <input 
+                  type="text" 
+                  class="form-control form-control-sm" 
+                  [(ngModel)]="editingEntityName"
+                  (keyup.enter)="saveEdit(entity.id!)"
+                  (keyup.escape)="cancelEdit()">
+              </div>
+            </td>
+            <td class="actions-col">
+              <!-- Botones Modo Edición -->
+              <div *ngIf="editingEntityId === entity.id" class="action-buttons">
+                <button (click)="saveEdit(entity.id!)" class="btn-icon-only btn-save" title="Guardar">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </button>
+                <button (click)="cancelEdit()" class="btn-icon-only btn-cancel" title="Cancelar">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+              <!-- Botones Modo Lectura -->
+              <div *ngIf="editingEntityId !== entity.id" class="action-buttons">
+                <button (click)="startEdit(entity)" class="btn-icon-only btn-edit" title="Editar">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+                </button>
+                <button (click)="deleteEntity(entity.id)" class="btn-icon-only btn-delete" title="Eliminar">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>

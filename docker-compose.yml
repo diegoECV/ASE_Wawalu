@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  sqlserver:
+    extends:
+      file: backend/docker-compose/docker-compose-db.yml
+      service: sqlserver
+  db-init:
+    extends:
+      file: backend/docker-compose/docker-compose-db.yml
+      service: db-init
+  backend:
+    extends:
+      file: backend/docker-compose/docker-compose-be.yml
+      service: backend
+    depends_on:
+      - sqlserver
+  frontend:
+    extends:
+      file: frontend/docker-compose.yml
+      service: frontend
+    depends_on:
+      - backend
+
+networks:
+  wawalu_net:
+    driver: bridge
+
+volumes:
+  sqlserver_data:
+

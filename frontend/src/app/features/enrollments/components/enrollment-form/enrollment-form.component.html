@@ -1,0 +1,81 @@
+<div class="form-container">
+  <div class="form-header">
+    <h1 class="page-title">{{ isEditMode ? 'Editar Matrícula' : 'Nueva Matrícula' }}</h1>
+    <button routerLink="/dashboard/enrollments" class="btn-secondary">
+      Volver al Listado
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Cargando datos...</p>
+  </div>
+
+  <form [formGroup]="enrollmentForm" (ngSubmit)="onSubmit()" class="data-form" *ngIf="!isLoading">
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label for="studentId">ID del Estudiante *</label>
+        <input type="number" id="studentId" formControlName="studentId" class="form-control" placeholder="ID del Alumno">
+        <div class="error-message" *ngIf="enrollmentForm.get('studentId')?.touched && enrollmentForm.get('studentId')?.invalid">
+          El ID de estudiante es requerido.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="programId">ID del Programa *</label>
+        <input type="number" id="programId" formControlName="programId" class="form-control" placeholder="ID del Programa">
+        <div class="error-message" *ngIf="enrollmentForm.get('programId')?.touched && enrollmentForm.get('programId')?.invalid">
+          El ID de programa es requerido.
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="academicYear">Año Académico *</label>
+        <input type="number" id="academicYear" formControlName="academicYear" class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="statusId">ID Estado *</label>
+        <input type="number" id="statusId" formControlName="statusId" class="form-control">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="monthlyFee">Tarifa Mensual (S/)</label>
+        <input type="number" step="0.01" id="monthlyFee" formControlName="monthlyFee" class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="discountPercentage">Descuento (%)</label>
+        <input type="number" step="0.01" id="discountPercentage" formControlName="discountPercentage" class="form-control" placeholder="0-100">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="enrollmentDate">Fecha de Matrícula</label>
+        <input type="date" id="enrollmentDate" formControlName="enrollmentDate" class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="approvalDate">Fecha de Aprobación</label>
+        <input type="date" id="approvalDate" formControlName="approvalDate" class="form-control">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="notes">Observaciones / Notas</label>
+      <textarea id="notes" formControlName="notes" class="form-control" rows="3"></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" routerLink="/dashboard/enrollments" class="btn-cancel">Cancelar</button>
+      <button type="submit" class="btn-primary" [disabled]="isSaving">
+        {{ isSaving ? 'Guardando...' : 'Guardar Matrícula' }}
+      </button>
+    </div>
+  </form>
+</div>

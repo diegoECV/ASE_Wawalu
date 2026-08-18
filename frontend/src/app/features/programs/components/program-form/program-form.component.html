@@ -1,0 +1,80 @@
+<div class="form-container">
+  <div class="form-header">
+    <h1 class="page-title">{{ isEditMode ? 'Editar Programa' : 'Nuevo Programa' }}</h1>
+    <button routerLink="/dashboard/programs" class="btn-secondary">
+      Volver al Listado
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Cargando datos...</p>
+  </div>
+
+  <form [formGroup]="programForm" (ngSubmit)="onSubmit()" class="data-form" *ngIf="!isLoading">
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label for="name">Nombre del Programa *</label>
+        <input type="text" id="name" formControlName="name" class="form-control" placeholder="Ej. Taller de Verano 2026">
+        <div class="error-message" *ngIf="programForm.get('name')?.touched && programForm.get('name')?.invalid">
+          El nombre es requerido.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="ageRange">Rango de Edad</label>
+        <input type="text" id="ageRange" formControlName="ageRange" class="form-control" placeholder="Ej. 5-7 años">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Descripción</label>
+      <textarea id="description" formControlName="description" class="form-control" rows="3" placeholder="Breve descripción del programa..."></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="capacity">Capacidad (Cupos)</label>
+        <input type="number" id="capacity" formControlName="capacity" class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="price">Precio (S/)</label>
+        <input type="number" step="0.01" id="price" formControlName="price" class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="durationMonths">Duración (Meses)</label>
+        <input type="number" id="durationMonths" formControlName="durationMonths" class="form-control">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="schedule">Horario</label>
+        <input type="text" id="schedule" formControlName="schedule" class="form-control" placeholder="Ej. L-M-V 4:00pm a 6:00pm">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="requirements">Requisitos</label>
+      <textarea id="requirements" formControlName="requirements" class="form-control" rows="2" placeholder="Requisitos especiales..."></textarea>
+    </div>
+
+    <div class="form-group checkbox-group">
+      <label class="checkbox-label">
+        <input type="checkbox" formControlName="active">
+        Programa Activo
+      </label>
+      <p class="help-text">Si está desmarcado, el programa no aparecerá en el catálogo de inscripciones.</p>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" routerLink="/dashboard/programs" class="btn-cancel">Cancelar</button>
+      <button type="submit" class="btn-primary" [disabled]="isSaving">
+        {{ isSaving ? 'Guardando...' : 'Guardar Programa' }}
+      </button>
+    </div>
+  </form>
+</div>

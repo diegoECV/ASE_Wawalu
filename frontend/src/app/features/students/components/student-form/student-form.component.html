@@ -1,0 +1,79 @@
+<div class="form-header">
+  <div class="title-container">
+    <button routerLink="/dashboard/students" class="btn-back" title="Volver a la lista">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    </button>
+    <h1 class="page-title">{{ isEditMode ? 'Editar Estudiante' : 'Nuevo Estudiante' }}</h1>
+  </div>
+</div>
+
+<div class="form-container">
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Cargando información...</p>
+  </div>
+
+  <form *ngIf="!isLoading" [formGroup]="studentForm" (ngSubmit)="onSubmit()" class="student-form">
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label for="firstName">Nombres <span class="required">*</span></label>
+        <input type="text" id="firstName" formControlName="firstName" class="form-control" placeholder="Ej. Juan Carlos" [class.is-invalid]="studentForm.get('firstName')?.invalid && studentForm.get('firstName')?.touched">
+        <div *ngIf="studentForm.get('firstName')?.invalid && studentForm.get('firstName')?.touched" class="error-feedback">
+          El nombre es requerido.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="lastName">Apellidos <span class="required">*</span></label>
+        <input type="text" id="lastName" formControlName="lastName" class="form-control" placeholder="Ej. Pérez Gómez" [class.is-invalid]="studentForm.get('lastName')?.invalid && studentForm.get('lastName')?.touched">
+        <div *ngIf="studentForm.get('lastName')?.invalid && studentForm.get('lastName')?.touched" class="error-feedback">
+          Los apellidos son requeridos.
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="studentCode">Código de Estudiante <span class="required">*</span></label>
+        <input type="text" id="studentCode" formControlName="studentCode" class="form-control" placeholder="Ej. STU-2023-001" [class.is-invalid]="studentForm.get('studentCode')?.invalid && studentForm.get('studentCode')?.touched">
+        <div *ngIf="studentForm.get('studentCode')?.invalid && studentForm.get('studentCode')?.touched" class="error-feedback">
+          El código es requerido.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Correo Electrónico</label>
+        <input type="email" id="email" formControlName="email" class="form-control" placeholder="Ej. juan@ejemplo.com" [class.is-invalid]="studentForm.get('email')?.invalid && studentForm.get('email')?.touched">
+        <div *ngIf="studentForm.get('email')?.invalid && studentForm.get('email')?.touched" class="error-feedback">
+          Ingrese un correo válido.
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="grade">Grado o Sección</label>
+        <input type="text" id="grade" formControlName="grade" class="form-control" placeholder="Ej. 4to Secundaria">
+      </div>
+
+      <div class="form-group status-group">
+        <label class="checkbox-label">
+          <input type="checkbox" formControlName="isActive" class="custom-checkbox">
+          <span>Estudiante Activo</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" routerLink="/dashboard/students" class="btn-secondary" [disabled]="isSaving">Cancelar</button>
+      <button type="submit" class="btn-primary" [disabled]="studentForm.invalid || isSaving">
+        <span *ngIf="!isSaving">Guardar Estudiante</span>
+        <span *ngIf="isSaving" class="saving-state">
+          <div class="spinner-small"></div>
+          Guardando...
+        </span>
+      </button>
+    </div>
+  </form>
+</div>

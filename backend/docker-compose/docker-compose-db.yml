@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver_wawalu
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=WawaluAdmin123!
+      - MSSQL_PID=Developer
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    networks:
+      - wawalu_net
+
+  db-init:
+    image: mcr.microsoft.com/mssql-tools
+    container_name: sqlserver_init
+    depends_on:
+      - sqlserver
+    environment:
+      - SA_PASSWORD=WawaluAdmin123!
+    volumes:
+      - ../src/main/resources/sql:/scripts
+      - ./init-db.sh:/init-db.sh
+    command: /bin/bash /init-db.sh
+    networks:
+      - wawalu_net
+
+volumes:
+  sqlserver_data:
+
+networks:
+  wawalu_net:
+    driver: bridge

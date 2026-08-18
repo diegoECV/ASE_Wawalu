@@ -1,0 +1,56 @@
+<div class="list-header">
+  <h1 class="page-title">Gestión de Usuarios</h1>
+  <button routerLink="/dashboard/users/new" class="btn-primary">
+    + Nuevo Usuario
+  </button>
+</div>
+
+<div class="table-container">
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Cargando usuarios...</p>
+  </div>
+
+  <table class="data-table" *ngIf="!isLoading">
+    <thead>
+      <tr>
+        <th>Nombre y Correo</th>
+        <th>Rol</th>
+        <th>Admin</th>
+        <th>Estado</th>
+        <th class="actions-col">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngIf="users.length === 0">
+        <td colspan="5" class="empty-state">No hay usuarios registrados.</td>
+      </tr>
+      <tr *ngFor="let user of users">
+        <td class="font-medium">
+          {{ user.name }}<br>
+          <small style="color: #64748b; font-weight: normal;">{{ user.email }}</small>
+        </td>
+        <td><span class="badge">{{ user.role?.name || 'Sin Rol' }}</span></td>
+        <td>
+          <span *ngIf="user.isAdmin" style="color: #10b981; font-weight: bold;">Sí</span>
+          <span *ngIf="!user.isAdmin" style="color: #94a3b8;">No</span>
+        </td>
+        <td>
+          <span class="status-badge" [class.active]="user.isActive" [class.inactive]="!user.isActive">
+            {{ user.isActive ? 'Activo' : 'Inactivo' }}
+          </span>
+        </td>
+        <td class="actions-col">
+          <div class="action-buttons">
+            <button [routerLink]="['/dashboard/users/edit', user.id]" class="btn-icon-only btn-edit" title="Editar">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+            </button>
+            <button (click)="deleteUser(user.id)" class="btn-icon-only btn-delete" title="Eliminar">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+            </button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

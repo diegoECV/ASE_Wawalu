@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  backend:
+    build: 
+      context: ..
+      dockerfile: dockerfile/dockerfile
+    container_name: wawalu_backend
+    ports:
+      - "9090:9090"
+    environment:
+      - DB_HOST=sqlserver_wawalu
+    networks:
+      - wawalu_net
+
+networks:
+  wawalu_net:
+    external: true

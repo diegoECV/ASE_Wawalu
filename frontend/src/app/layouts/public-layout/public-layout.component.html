@@ -1,0 +1,60 @@
+<div class="public-container">
+  <!-- Navbar -->
+  <header class="public-header">
+    <div class="navbar-container">
+      <div class="logo">
+        <a routerLink="/" style="text-decoration: none; display: flex; align-items: center; gap: 0.5rem;">
+          <div style="background: var(--primary-color); width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <span style="font-weight: 700; font-size: 1.25rem; color: #1e293b; letter-spacing: -0.025em;">Wawalu</span>
+        </a>
+      </div>
+
+      <nav class="nav-links">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">Inicio</a>
+        <a routerLink="/programs" routerLinkActive="active" class="nav-link">Programas</a>
+        <a routerLink="/store" routerLinkActive="active" class="nav-link">Tienda</a>
+        <a routerLink="/contact" routerLinkActive="active" class="nav-link">Contacto</a>
+      </nav>
+
+      <div class="auth-buttons">
+        <button routerLink="/login" class="btn-login">Acceso Portal</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="public-main">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Footer -->
+  <footer class="public-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Wawalu</h3>
+        <p>Formando el futuro de los niños con programas integrales de primer nivel.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Enlaces</h4>
+        <ul>
+          <li><a routerLink="/programs">Nuestros Cursos</a></li>
+          <li><a routerLink="/store">Tienda Virtual</a></li>
+          <li><a routerLink="/login">Portal de Padres</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contacto</h4>
+        <ul>
+          <li>info&#64;wawalu.edu.pe</li>
+          <li>+51 987 654 321</li>
+          <li>Av. Principal 123, Lima</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Institución Educativa Wawalu. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+</div>

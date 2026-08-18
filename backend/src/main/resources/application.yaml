@@ -1,0 +1,35 @@
+server:
+  port: 9090
+
+spring:
+  application:
+    name: wawalu-backend
+  datasource:
+    url: jdbc:sqlserver://${DB_HOST:localhost}:1433;databaseName=wawalu_db;encrypt=false
+    username: sa
+    password: WawaluAdmin123!
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  jpa:
+    hibernate:
+      ddl-auto: none # No schema generation, we handle it via our scripts
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.SQLServerDialect
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME:wawalu.soporte@gmail.com}
+    password: ${MAIL_PASSWORD:dummy_password}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+# JWT configuration
+jwt:
+  secret: aVeryLongSecretKeyForJwtAuthenticationThatShouldBeStoredInEnvironmentVariables
+  expiration: 86400000 # 24 hours in ms

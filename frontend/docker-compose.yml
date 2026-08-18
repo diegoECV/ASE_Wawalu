@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  frontend:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: wawalu_frontend
+    ports:
+      - "80:80"
+    networks:
+      - wawalu_net
+
+networks:
+  wawalu_net:
+    external: true

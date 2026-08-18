@@ -1,0 +1,112 @@
+<div class="form-container">
+  <div class="form-header">
+    <h1 class="page-title">{{ isEditMode ? 'Editar Orden' : 'Nueva Orden' }}</h1>
+    <button routerLink="/dashboard/orders" class="btn-secondary">
+      Volver al Historial
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Cargando datos...</p>
+  </div>
+
+  <form [formGroup]="orderForm" (ngSubmit)="onSubmit()" class="data-form" *ngIf="!isLoading">
+    
+    <div class="form-row">
+      <div class="form-group" style="flex: 1;">
+        <label for="orderNumber">N° Orden *</label>
+        <input type="text" id="orderNumber" formControlName="orderNumber" class="form-control" placeholder="Ej. ORD-2026-001">
+        <div class="error-message" *ngIf="orderForm.get('orderNumber')?.touched && orderForm.get('orderNumber')?.invalid">
+          El número de orden es requerido.
+        </div>
+      </div>
+
+      <div class="form-group" style="flex: 1;">
+        <label for="userId">ID Cliente/Usuario *</label>
+        <input type="number" id="userId" formControlName="userId" class="form-control">
+        <div class="error-message" *ngIf="orderForm.get('userId')?.touched && orderForm.get('userId')?.invalid">
+          El ID de cliente es requerido.
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección de Montos -->
+    <h3 style="margin-top: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1rem;">Cálculos de la Orden</h3>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label for="subtotal">Subtotal (S/)</label>
+        <input type="number" step="0.01" id="subtotal" formControlName="subtotal" class="form-control" (input)="calculateTotal()">
+      </div>
+      <div class="form-group">
+        <label for="taxAmount">Impuestos (S/)</label>
+        <input type="number" step="0.01" id="taxAmount" formControlName="taxAmount" class="form-control" (input)="calculateTotal()">
+      </div>
+      <div class="form-group">
+        <label for="shippingAmount">Envío (S/)</label>
+        <input type="number" step="0.01" id="shippingAmount" formControlName="shippingAmount" class="form-control" (input)="calculateTotal()">
+      </div>
+      <div class="form-group">
+        <label for="discountAmount">Descuento (S/)</label>
+        <input type="number" step="0.01" id="discountAmount" formControlName="discountAmount" class="form-control" (input)="calculateTotal()">
+      </div>
+    </div>
+
+    <div class="form-group" style="max-width: 200px;">
+      <label for="totalAmount" style="font-weight: bold; color: var(--primary-color);">Total a Pagar (S/) *</label>
+      <input type="number" step="0.01" id="totalAmount" formControlName="totalAmount" class="form-control" style="background-color: #f1f5f9; font-weight: bold;" readonly>
+    </div>
+
+    <!-- Sección de Estados -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="statusId">ID Estado de Envío *</label>
+        <input type="number" id="statusId" formControlName="statusId" class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="paymentStatusId">ID Estado de Pago *</label>
+        <input type="number" id="paymentStatusId" formControlName="paymentStatusId" class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="paymentMethodId">ID Método de Pago</label>
+        <input type="number" id="paymentMethodId" formControlName="paymentMethodId" class="form-control">
+      </div>
+    </div>
+
+    <!-- Sección Logística -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="shippingAddress">Dirección de Envío</label>
+        <input type="text" id="shippingAddress" formControlName="shippingAddress" class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="billingAddress">Dirección de Facturación</label>
+        <input type="text" id="billingAddress" formControlName="billingAddress" class="form-control">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="trackingNumber">Tracking Number (Rastreo)</label>
+        <input type="text" id="trackingNumber" formControlName="trackingNumber" class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="deliveryDate">Fecha Estimada de Entrega</label>
+        <input type="date" id="deliveryDate" formControlName="deliveryDate" class="form-control">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="notes">Notas Internas</label>
+      <textarea id="notes" formControlName="notes" class="form-control" rows="2"></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" routerLink="/dashboard/orders" class="btn-cancel">Cancelar</button>
+      <button type="submit" class="btn-primary" [disabled]="isSaving">
+        {{ isSaving ? 'Guardando...' : 'Guardar Orden' }}
+      </button>
+    </div>
+  </form>
+</div>

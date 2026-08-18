@@ -1,0 +1,43 @@
+<div class="page-header">
+  <div class="container">
+    <h1>Tienda Wawalu</h1>
+    <p>Uniformes, materiales y todo lo que necesitas para el día a día.</p>
+  </div>
+</div>
+
+<div class="container content-section">
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Cargando catálogo de productos...</p>
+  </div>
+
+  <div class="products-grid" *ngIf="!isLoading">
+    <div class="product-card" *ngFor="let product of products">
+      <div class="product-image-container">
+        <!-- Placeholder si no hay imagen -->
+        <div *ngIf="!product.imageUrl" class="image-placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="color: #cbd5e1;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <img *ngIf="product.imageUrl" [src]="product.imageUrl" [alt]="product.name" class="product-image">
+        
+        <div *ngIf="product.featured" class="badge-featured">Destacado</div>
+      </div>
+      
+      <div class="product-info">
+        <div class="product-category" *ngIf="product.sku">SKU: {{ product.sku }}</div>
+        <h3 class="product-title">{{ product.name }}</h3>
+        
+        <div class="product-meta">
+          <span *ngIf="product.description" class="meta-tag">{{ product.description }}</span>
+        </div>
+
+        <div class="product-price-row">
+          <div class="price">S/ {{ product.price | number:'1.2-2' }}</div>
+          <button routerLink="/contact" class="btn-buy" title="Solicitar producto">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

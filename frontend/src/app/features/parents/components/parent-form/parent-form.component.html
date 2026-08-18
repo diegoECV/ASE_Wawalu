@@ -1,0 +1,76 @@
+<div class="form-container">
+  <div class="form-header">
+    <h1 class="page-title">{{ isEditMode ? 'Editar Apoderado' : 'Nuevo Apoderado' }}</h1>
+    <button routerLink="/dashboard/parents" class="btn-secondary">
+      Volver al Directorio
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Cargando datos...</p>
+  </div>
+
+  <form [formGroup]="parentForm" (ngSubmit)="onSubmit()" class="data-form" *ngIf="!isLoading">
+    
+    <div class="form-row">
+      <div class="form-group" style="flex: 1;">
+        <label for="userId">ID de Usuario *</label>
+        <input type="number" id="userId" formControlName="userId" class="form-control">
+        <div class="error-message" *ngIf="parentForm.get('userId')?.touched && parentForm.get('userId')?.invalid">
+          El ID de usuario es requerido.
+        </div>
+      </div>
+
+      <div class="form-group" style="flex: 2;">
+        <label for="dni">DNI / Documento *</label>
+        <input type="text" id="dni" formControlName="dni" class="form-control" placeholder="Número de Documento">
+        <div class="error-message" *ngIf="parentForm.get('dni')?.touched && parentForm.get('dni')?.invalid">
+          El DNI es requerido.
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="relationshipId">Parentesco (ID) *</label>
+        <input type="number" id="relationshipId" formControlName="relationshipId" class="form-control">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="occupation">Ocupación</label>
+        <input type="text" id="occupation" formControlName="occupation" class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="workplace">Centro de Trabajo</label>
+        <input type="text" id="workplace" formControlName="workplace" class="form-control">
+      </div>
+    </div>
+
+    <!-- Contacto de Emergencia -->
+    <h3 style="margin-top: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1rem;">Contacto en Caso de Emergencia</h3>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="emergencyContact">Nombre del Contacto</label>
+        <input type="text" id="emergencyContact" formControlName="emergencyContact" class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="emergencyPhone">Teléfono de Emergencia</label>
+        <input type="text" id="emergencyPhone" formControlName="emergencyPhone" class="form-control">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="notes">Notas Internas</label>
+      <textarea id="notes" formControlName="notes" class="form-control" rows="2"></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" routerLink="/dashboard/parents" class="btn-cancel">Cancelar</button>
+      <button type="submit" class="btn-primary" [disabled]="isSaving">
+        {{ isSaving ? 'Guardando...' : 'Guardar Apoderado' }}
+      </button>
+    </div>
+  </form>
+</div>
